@@ -1,0 +1,6 @@
+{
+  "name": "Learn Anything",
+  "description": "An interactive open-source map of knowledge. Explore connected topics on a 3D globe and topic graph, search curated learning resources, track progress, and read practical guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
