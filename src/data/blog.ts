@@ -1,3 +1,6 @@
+import creativeCodingImg from '../assets/images/blog_visual_creative_coding_1798463713730.jpg';
+import knowledgeMapImg from '../assets/images/blog_visual_knowledge_map_1798463712928.jpg';
+import productStudioImg from '../assets/images/blog_visual_product_studio_1798463712940.jpg';
 import type { BlogPost } from '../types/knowledge';
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -10,7 +13,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Brayner',
     publishedDate: 'November 14, 2026',
     readTimeMinutes: 8,
-    coverImage: '/src/assets/images/blog_visual_product_studio_1798463712940.jpg',
+    coverImage: productStudioImg,
     coverAlt: 'Minimalist amber glass perfume bottle on a dark basalt plinth with crisp studio framing marks',
     relatedTopicSlugs: ['photography', 'design', 'artificial-intelligence'],
     steps: [
@@ -62,7 +65,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Brayner',
     publishedDate: 'October 28, 2026',
     readTimeMinutes: 6,
-    coverImage: '/src/assets/images/blog_visual_knowledge_map_1798463712928.jpg',
+    coverImage: knowledgeMapImg,
     coverAlt: 'Glowing amber and silver constellation threads connecting translucent geometric glass nodes on dark slate',
     relatedTopicSlugs: ['education', 'knowledge-graphs', 'psychology'],
     steps: [
@@ -107,7 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Brayner',
     publishedDate: 'October 9, 2026',
     readTimeMinutes: 7,
-    coverImage: '/src/assets/images/blog_visual_creative_coding_1798463713730.jpg',
+    coverImage: creativeCodingImg,
     coverAlt: 'Minimalist dark wood desk with a laptop displaying pale white geometric waveform line art',
     relatedTopicSlugs: ['creative-coding', 'javascript', 'computer-graphics', 'math'],
     steps: [

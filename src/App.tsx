@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { AddResourceModal } from './components/AddResourceModal';
+import { BrainLoadingScreen } from './components/BrainLoadingScreen';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { BLOG_POSTS, BLOG_POST_BY_SLUG } from './data/blog';
 import { DOMAIN_GROUPS, FEATURED_GLOBE_TOPICS, TOPICS, TOPIC_BY_SLUG } from './data/topics';
@@ -17,6 +18,7 @@ import {
   saveUserState,
   toggleIdInList,
 } from './utils/knowledgeLogic';
+import { parseLoadingMode, type LoadingMode } from './utils/neuralLightning';
 import { BlogView } from './views/BlogView';
 import { DirectoryView } from './views/DirectoryView';
 import { ExploreView } from './views/ExploreView';
@@ -39,6 +41,15 @@ export default function App() {
   const [quickSearchOpen, setQuickSearchOpen] = useState(false);
   const [addModalTopic, setAddModalTopic] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [loadingMode] = useState<LoadingMode>(() =>
+    typeof window !== 'undefined' ? parseLoadingMode(window.location.search) : 'once'
+  );
+  const [loadingDone, setLoadingDone] = useState<boolean>(() => loadingMode === 'skip');
+  const showLoadingScreen = loadingMode !== 'skip' && !loadingDone;
+
+  const handleLoadingFinish = useCallback(() => {
+    setLoadingDone(true);
+  }, []);
 
   // Sync user state to localStorage
   useEffect(() => {
@@ -293,8 +304,15 @@ export default function App() {
   }
 
   return (
-    <>
-      {content}
+    <div data-app-state={showLoadingScreen ? 'loading' : 'ready'}>
+      {!showLoadingScreen && content}
+
+      {showLoadingScreen && (
+        <BrainLoadingScreen
+          loop={loadingMode === 'loop'}
+          onFinish={handleLoadingFinish}
+        />
+      )}
 
       <QuickSearchModal
         isOpen={quickSearchOpen}
@@ -321,6 +339,6 @@ export default function App() {
           {toast}
         </div>
       )}
-    </>
+    </div>
   );
 }
