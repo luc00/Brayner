@@ -167,7 +167,6 @@ export function BrainLoadingScreen({ loop = false, onFinish }: BrainLoadingScree
       if (haloRef.current) {
         const haloOpacity = 0.05 + stats.intensity * 0.22;
         haloRef.current.style.opacity = haloOpacity.toFixed(3);
-        haloRef.current.style.transform = `scale(${(0.92 + stats.intensity * 0.14).toFixed(3)})`;
       }
 
       // 1. Subtle soft monochrome discharge blooms beneath active synaptic hubs
@@ -373,14 +372,14 @@ export function BrainLoadingScreen({ loop = false, onFinish }: BrainLoadingScree
     >
       <span className="sr-only">Caricamento di Brayner</span>
 
-      {/* Subtle pure-white chiaroscuro halo expanding behind the brain as neural charge rises */}
+      {/* Subtle pure-white chiaroscuro halo spanning the full viewport so no box edge can ever appear */}
       <div
         ref={haloRef}
         aria-hidden="true"
-        className="pointer-events-none absolute h-[min(90vw,90vh)] w-[min(90vw,90vh)] max-h-[860px] max-w-[860px] rounded-full opacity-10"
+        className="pointer-events-none fixed inset-0 opacity-10"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 44%, rgba(0,0,0,0) 74%)',
+            'radial-gradient(ellipse 46vmin 48vmin at 50% 50%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 48%, rgba(0,0,0,0) 78%)',
         }}
       />
 
@@ -397,7 +396,13 @@ export function BrainLoadingScreen({ loop = false, onFinish }: BrainLoadingScree
             className="pointer-events-none h-full w-full select-none object-contain mix-blend-screen"
             style={{
               opacity: 0.24,
-              filter: 'grayscale(1) contrast(1.30) brightness(0.88)',
+              // Higher contrast + slight negative brightness crushes near-black JPEG noise (rgb 1–10) to pure #000
+              filter: 'grayscale(1) contrast(1.42) brightness(0.86)',
+              // Elliptical feather mask erases all four outer square borders completely
+              maskImage:
+                'radial-gradient(ellipse 44.5% 49.5% at 50% 50%, #000 88%, rgba(0,0,0,0.45) 95%, transparent 100%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 44.5% 49.5% at 50% 50%, #000 88%, rgba(0,0,0,0.45) 95%, transparent 100%)',
             }}
           />
         ) : (
